@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg-start: #f5f7fb;
+  --bg-end: #eef2ff;
+  --accent-1: #7c3aed;
+  --accent-2: #06b6d4;
+  --card-bg: rgba(255,255,255,0.6);
+  --badge-bg: rgba(255,255,255,0.06);
+  --badge-border: rgba(255,255,255,0.06);
+  --text-primary: #0f172a;
+}
+
+html,body,#root{height:100%;}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg-start),var(--bg-end));
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color: #0f172a;
+}
+
+.glass {
+  background: var(--card-bg); backdrop-filter: blur(6px);
+}
+
+.card-hover:hover{transform:translateY(-8px) scale(1.01);} 
+.card-hover{transition:transform .28s cubic-bezier(.16,.84,.44,1), box-shadow .28s;}
+
+/* dark theme variables when .dark is present on <html> */
+html.dark {
+  --bg-start: #0b1020;
+  --bg-end: #06070a;
+  --accent-1: #ff8a00;
+  --accent-2: #ff6b6b;
+  --card-bg: rgba(17,24,39,0.6);
+  --badge-bg: rgba(255,255,255,0.02);
+  --badge-border: rgba(255,255,255,0.04);
+  --text-primary: #e6eef8;
+}
+
+.dark body {
+  background: linear-gradient(180deg,var(--bg-start),var(--bg-end));
+  color: var(--text-primary);
+}
+
+.dark .glass {
+  background: var(--card-bg);
+}
+
+/* Skill badge and tooltip styles */
+.skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
+.skill-badge { position: relative; width: 56px; height: 56px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:#fff; box-shadow:0 6px 18px rgba(12,20,31,0.06); border:1px solid rgba(2,6,23,0.04); cursor:default }
+.skill-badge svg, .skill-badge .initials { width:28px; height:28px }
+.skill-badge .initials { font-weight:700; color:#0f172a }
+.dark .skill-badge { background: var(--badge-bg); border:1px solid var(--badge-border); box-shadow:none }
+.skill-badge .tooltip { position:absolute; left:50%; transform:translateX(-50%) translateY(8px); bottom:100%; background:rgba(2,6,23,0.9); color:#fff; padding:6px 8px; border-radius:6px; font-size:12px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .16s, transform .16s }
+.skill-badge:hover .tooltip { opacity:1; transform:translateX(-50%) translateY(0) }
+
+@media(min-width:768px){ .skill-grid{ grid-template-columns: repeat(4, minmax(0,1fr)); } .skill-badge{ width:64px; height:64px } }
+
+/* Make common light utilities adapt in dark mode so content stays readable */
+html.dark [class*="bg-white"] {
+  background-color: var(--card-bg) !important;
+}
+html.dark [class*="bg-white/"] {
+  background-color: var(--card-bg) !important;
+}
+html.dark [class*="text-slate"], html.dark [class*="text-gray"], html.dark [class*="text-black"] {
+  color: var(--text-primary) !important;
+}
+html.dark [class*="border-white"], html.dark [class*="border-slate"], html.dark [class*="border-gray"] {
+  border-color: rgba(255,255,255,0.04) !important;
+}
+
+/* Light-theme overrides for classes that are written with dark-mode colors
+   Tailwind utility classes like `text-white`, `bg-black`, `border-white` were
+   used in components assuming dark mode. When `.dark` is not present on
+   <html> we map those utilities to readable light-theme values. */
+html:not(.dark) [class*="text-white"] {
+  color: var(--text-primary) !important;
+}
+html:not(.dark) [class*="text-gray-300"],
+html:not(.dark) [class*="text-gray-400"],
+html:not(.dark) [class*="text-gray-500"],
+html:not(.dark) [class*="text-slate-300"],
+html:not(.dark) [class*="text-slate-400"],
+html:not(.dark) [class*="text-cyan-300"] {
+  color: #334155 !important;
+}
+html:not(.dark) [class*="bg-black/30"],
+html:not(.dark) [class*="bg-black"],
+html:not(.dark) [class*="bg-[#050816]"],
+html:not(.dark) [class*="bg-[#0f172a]/70"],
+html:not(.dark) [class*="bg-white/5"],
+html:not(.dark) [class*="bg-white/10"] {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+}
+html:not(.dark) [class*="border-white"], html:not(.dark) [class*="border-white/"] {
+  border-color: rgba(2,6,23,0.04) !important;
+}
+html:not(.dark) [class*="shadow-cyan-500"],
+html:not(.dark) [class*="shadow-indigo-500"],
+html:not(.dark) [class*="shadow-purple-500"] {
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08) !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #64748b !important;
+}
